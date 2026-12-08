@@ -21,6 +21,7 @@ jobs:
           distribution: temurin
           java-version: "21"
       - run: npm install
+      - run: base64 -d assets/dks-logo.png.base64 > app/dks-logo.png
       - run: npx cap add android
         continue-on-error: true
       - run: npx cap sync android\n      - run: pip install pillow\n      - run: python scripts/generate-android-icons.py app android
