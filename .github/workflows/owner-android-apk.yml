@@ -24,7 +24,9 @@ jobs:
       - run: cp owner-capacitor.config.json capacitor.config.json
       - run: base64 -d assets/dks-logo.png.base64 > owner/dks-logo.png
       - run: npx cap add android
-      - run: npx cap sync android\n      - run: pip install pillow\n      - run: python scripts/generate-android-icons.py owner android
+      - run: npx cap sync android
+      - run: pip install pillow
+      - run: python scripts/generate-android-icons.py owner android
       - uses: android-actions/setup-android@v4
       - run: yes | sdkmanager --licenses
       - run: sdkmanager --install "platforms;android-35" "build-tools;35.0.0"
