@@ -23,7 +23,7 @@ jobs:
       - run: npm install
       - run: npx cap add android
         continue-on-error: true
-      - run: npx cap sync android
+      - run: npx cap sync android\n      - run: pip install pillow\n      - run: python scripts/generate-android-icons.py app android
       - uses: android-actions/setup-android@v4
       - run: yes | sdkmanager --licenses
       - run: sdkmanager --install "platforms;android-35" "build-tools;35.0.0"
