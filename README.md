@@ -17,10 +17,14 @@ Owner management (Bearer token): POST /api/owner/catalogs; POST /api/owner/produ
 - Signed bearer tokens expire after 7 days.
 - Owner endpoints verify shop ownership.
 - Checkout prices are read from the database, not trusted from the app.
-- Stock is checked and decremented server-side; order writes use D1 batch.
+- Stock is checked and decremented server-side; D1 batch writes and a database trigger block negative inventory.
 - Public product/catalog responses advertise a 60-second shared cache.
 - Request bodies and key fields are bounded.
 - Guest checkout; no customer password/payment details collected.
 
 ## Remaining production hardening
 Email verification, password reset, notification delivery, image upload storage, request rate limiting/abuse protection, stronger checkout transaction assertions, allowed-origin restriction, and end-to-end tests require additional setup/testing. Cloudflare Free has finite daily limits.
+
+
+## Deployment connection
+The GitHub repository is connected to the Cloudflare account. Automatic Workers Builds configuration is pending a narrowly scoped Cloudflare API token; the current Cloudflare connection does not have API Tokens Write permission. The current deployed Worker was uploaded directly and is live on the workers.dev endpoint.
