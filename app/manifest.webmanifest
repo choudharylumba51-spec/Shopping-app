@@ -1,1 +1,9 @@
-{"name":"ShopEase","short_name":"ShopEase","start_url":"./","display":"standalone","background_color":"#0b1220","theme_color":"#101827","description":"Shopping app login and account creation"}
+{
+  "name": "DKS Handloom",
+  "short_name": "DKS Handloom",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#101827",
+  "description": "DKS Handloom customer shopping app"
+}
