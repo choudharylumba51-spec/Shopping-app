@@ -1,1 +1,9 @@
-{"name":"ShopEase Owner","short_name":"Owner","start_url":"./","display":"standalone","background_color":"#0b1220","theme_color":"#101827","description":"ShopEase shop owner app"}
+{
+  "name": "DKS OW",
+  "short_name": "DKS OW",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#101827",
+  "description": "DKS OW shop owner app"
+}
