@@ -1,4 +1,4 @@
-name: Build ShopEase Owner APK
+name: Build DKS OW APK
 on:
   workflow_dispatch:
   push:
