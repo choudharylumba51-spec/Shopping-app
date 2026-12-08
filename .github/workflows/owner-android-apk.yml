@@ -21,9 +21,9 @@ jobs:
           distribution: temurin
           java-version: "21"
       - run: npm install
-      - run: npx cap add android --config owner-capacitor.config.json
-        continue-on-error: true
-      - run: npx cap sync android --config owner-capacitor.config.json
+      - run: cp owner-capacitor.config.json capacitor.config.json
+      - run: npx cap add android
+      - run: npx cap sync android
       - uses: android-actions/setup-android@v4
       - run: yes | sdkmanager --licenses
       - run: sdkmanager --install "platforms;android-35" "build-tools;35.0.0"
