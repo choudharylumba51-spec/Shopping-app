@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "shopping-customer-api",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-08",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "shopping-customer-db",
+      "database_id": "9a42b3ba-4965-4dc9-a345-3ee7a9e1a84e"
+    }
+  ],
+  "cache": {
+    "enabled": true
+  }
+}
