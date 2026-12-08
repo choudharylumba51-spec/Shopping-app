@@ -20,5 +20,4 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: f846a417d5ba3fa619a74c3e804314e5
-          workingDirectory: backend
-          command: deploy
+          command: deploy backend/src/index.js --config backend/wrangler.jsonc
