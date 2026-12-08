@@ -7,7 +7,7 @@ Reusable multi-shop shopping app: one customer app/codebase can be configured fo
 - D1: shopping-customer-db (APAC)
 - No payment gateway or payment collection endpoints.
 
-## API
+## Apps\n- Customer Android app: `app/` (Capacitor ID `in.shopease.customer`).\n- Separate shop-owner Android app: `owner/` (Capacitor ID `in.shopease.owner`).\n- Owner APK builds through `.github/workflows/owner-android-apk.yml`; it shares the same Cloudflare Worker and D1 database as the customer app.\n- No payment gateway, payment collection, or billing integration is included.\n\n## API
 Public: GET /health, GET /api/catalogs?shop_id=..., GET /api/products?shop_id=..., POST /api/orders.
 Owner: POST /api/owner/register {email,password,shop_name}; POST /api/owner/login {email,password}; GET /api/owner/me.
 Owner management (Bearer token): POST /api/owner/catalogs; POST /api/owner/products (price_paise is integer paise); GET /api/owner/orders?shop_id=...; PATCH /api/owner/orders/<id> {status}.
