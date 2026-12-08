@@ -1,31 +1,26 @@
 # Shopping-app
 
-A single reusable multi-shop shopping application. The same customer app can be configured for different shop owners by changing shop branding, catalog, products, and owner access.
+Reusable multi-shop shopping app: one customer app/codebase can be configured for different merchants.
 
-## Backend foundation
+## Cloudflare backend
+- Worker: https://shopping-customer-api.choudharylumba51.workers.dev
+- D1: shopping-customer-db (APAC)
+- No payment gateway or payment collection endpoints.
 
-- Cloudflare Worker API: `shopping-customer-api`
-- D1 database: `shopping-customer-db` (APAC)
-- Worker URL: https://shopping-customer-api.choudharylumba51.workers.dev
-- Public catalog endpoints:
-  - `GET /api/catalogs?shop_id=<shop-id>`
-  - `GET /api/products?shop_id=<shop-id>`
-- Health endpoint: `GET /health`
-- Product and catalog responses are configured for a 60-second shared edge cache.
-- D1 indexes are included in `backend/schema.sql`.
+## API
+Public: GET /health, GET /api/catalogs?shop_id=..., GET /api/products?shop_id=..., POST /api/orders.
+Owner: POST /api/owner/register {email,password,shop_name}; POST /api/owner/login {email,password}; GET /api/owner/me.
+Owner management (Bearer token): POST /api/owner/catalogs; POST /api/owner/products (price_paise is integer paise); GET /api/owner/orders?shop_id=...; PATCH /api/owner/orders/<id> {status}.
 
-## Important implementation status
+## Security
+- Owner passwords: PBKDF2-SHA-256, 120,000 iterations, random per-account salt.
+- Signed bearer tokens expire after 7 days.
+- Owner endpoints verify shop ownership.
+- Checkout prices are read from the database, not trusted from the app.
+- Stock is checked and decremented server-side; order writes use D1 batch.
+- Public product/catalog responses advertise a 60-second shared cache.
+- Request bodies and key fields are bounded.
+- Guest checkout; no customer password/payment details collected.
 
-This is the backend foundation, not yet a production-ready ordering system. Authentication, owner authorization, order creation/management, input validation, abuse controls, and end-to-end API tests must be implemented before real customer data or live orders are enabled. Public catalog reads are the only application API routes currently deployed.
-
-No payment gateway is included in the project.
-
-## Free-tier planning
-
-Cloudflare Free has usage limits; it is not unlimited. The current account's billing plan has not yet been independently verified because this connection does not have billing-read permission. No paid plan or payment method has been added or changed by this project work.
-
-## Backend source
-
-- Worker: `backend/src/index.js`
-- D1 schema and indexes: `backend/schema.sql`
-- Worker configuration: `backend/wrangler.jsonc`
+## Remaining production hardening
+Email verification, password reset, notification delivery, image upload storage, request rate limiting/abuse protection, stronger checkout transaction assertions, allowed-origin restriction, and end-to-end tests require additional setup/testing. Cloudflare Free has finite daily limits.
