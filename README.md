@@ -23,3 +23,9 @@ The subscription payment QR is intentionally not embedded yet. Add the owner's Q
 
 ## Current prototype limits
 The customer app stores records locally on the device. The admin APK is a UI prototype and does not yet authenticate an owner or receive live customer/subscription/referral data. Debug APKs are for testing, not production distribution.
+
+## Database status
+- The Cloudflare D1 database `easy-note-live` now contains the initial application schema: users, subscriptions, referral commissions, payout requests, customer records, reminders, customer settings, admin sessions, admin audit logs, payment events, referral events and data-export jobs.
+- The matching SQL is maintained in `backend/schema.sql`.
+- Important: the tables are deployed, but the Customer and Admin apps are not yet connected to a secure API. The customer app still saves records locally, and the Admin panel still has no live customer/payment/referral data. Do not treat local signup or a payment reference as verified account/payment authentication.
+- No Firebase dependency has been added.
