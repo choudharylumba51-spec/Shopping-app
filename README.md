@@ -27,5 +27,6 @@ The customer app stores records locally on the device. The admin APK is a UI pro
 ## Database status
 - The Cloudflare D1 database `easy-note-live` now contains the initial application schema: users, subscriptions, referral commissions, payout requests, customer records, reminders, customer settings, admin sessions, admin audit logs, payment events, referral events and data-export jobs.
 - The matching SQL is maintained in `backend/schema.sql`.
-- Important: the tables are deployed, but the Customer and Admin apps are not yet connected to a secure API. The customer app still saves records locally, and the Admin panel still has no live customer/payment/referral data. Do not treat local signup or a payment reference as verified account/payment authentication.
+- The `easy-note-api` Cloudflare Worker is deployed with the D1 `DB` binding and workers.dev endpoint. Customer registration/login/logout is wired to its authentication endpoints in the app source. Existing local-only profiles are not automatically migrated.
+- Customer notes/records and reminders are still stored locally in the app; the new API routes exist, but record sync is not yet connected to the UI. The Admin panel still has no live customer/payment/referral data or secure owner login. Do not treat a payment reference as verified payment.
 - No Firebase dependency has been added.
