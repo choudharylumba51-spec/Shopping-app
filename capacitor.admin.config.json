@@ -1,5 +1,5 @@
 {
   "appId": "in.easyshop.admin",
   "appName": "EASY SHOP Admin",
-  "webDir": "dist-admin"
+  "webDir": "admin/dist"
 }
