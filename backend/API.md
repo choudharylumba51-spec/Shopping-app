@@ -16,6 +16,7 @@ Base URL: `https://easy-note-api.choudharylumba51.workers.dev`
 - `PUT /me` — bearer token; updates the authenticated customer's display name.
 - `GET /records` — bearer token; lists only the authenticated user's records.
 - `POST /records` — bearer token; creates a record with amount and paid amount in paise.
+- `POST /sync` — bearer token; owner-scoped upsert of customer records, applies only explicit cloud-record deletion IDs, and returns the account's cloud records for restore/sync.
 - `PUT /records/:uuid` — bearer token; updates only a record owned by that user.
 - `DELETE /records/:uuid` — bearer token; deletes only a record owned by that user.
 - `GET /reminders` — bearer token; lists only that user's reminders.
