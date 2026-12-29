@@ -1,0 +1,8 @@
+name = "easy-note-api"
+main = "backend/worker.js"
+compatibility_date = "2026-12-29"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "easy-note-live"
+database_id = "330bb195-f046-42eb-8e7f-2bfe0fe3dedb"
