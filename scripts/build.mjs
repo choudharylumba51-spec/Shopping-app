@@ -1,3 +1,4 @@
+await import('./check-html.mjs');
 import {mkdir,copyFile} from 'node:fs/promises';
 await mkdir('dist',{recursive:true});
 await copyFile('app/index.html','dist/index.html');
