@@ -1,8 +1,1 @@
-{
-  "name": "EASY NOTE",
-  "short_name": "EASY NOTE",
-  "start_url": "/",
-  "display": "standalone",
-  "background_color": "#0b1020",
-  "theme_color": "#0b1020"
-}
+{\n  "name": "EASY NOTE",\n  "short_name": "EASY NOTE",\n  "start_url": "/",\n  "display": "standalone",\n  "background_color": "#f2f6fb",\n  "theme_color": "#123b70",\n  "icons": [{"src":"assets/easy-note-logo.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]\n}
