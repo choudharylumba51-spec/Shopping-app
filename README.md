@@ -1,21 +1,18 @@
-# EASY SHOP
+# EASY NOTE
 
-A fresh EASY SHOP project. The previous Shopping-app contents were cleared; the Cricket repository was not changed.
+A universal notes, ledger and reminder app for farmers, tractor owners, shopkeepers, wholesalers, traders, teachers, schools and home users.
 
-## Planned modules
-- Shopkeeper workspace: customers, inventory, sales, dues, transactions, reports and SAVE vault.
-- Referral companion app: each referrer sees only their own referred accounts, verified subscriptions and payable balance.
-- Admin console: global referral lookup, subscription verification and payout approval.
+## Customer app
+- Personal notes and records by category: farming/crop sales, tractor and machinery rent, shop/customer dues, wholesale/trade, student tests, attendance, teacher salary, home reminders and other.
+- Optional person/contact, details and amount.
+- Reminder by date/time or a number of days later.
+- Android local notification scheduling through Capacitor Local Notifications.
+- Manual WhatsApp reminder sharing when a contact number is saved.
 
-## Referral integrity rules
-- A referral is attributed once to a newly registered account.
-- Only an independently verified active subscription creates commission eligibility.
-- Subscription amount, plan, referral owner and payment verification are stored server-side; dashboard totals are calculated from these records, not client-submitted numbers.
-- Payout requests are pending until an admin reviews the referrer ID, eligible referrals, amount and submitted UPI QR. Admin marks paid only after making the transfer.
-- Referrers cannot see other referrers' accounts. Admin-only data requires server-side role checks.
+## Important limitations
+- Current records are stored locally on the device. Secure accounts, cloud backup and multi-device sync are not implemented yet.
+- Local notifications are on-device reminders. The app cannot automatically send SMS or WhatsApp messages to another person; those services require the user's manual action or separately approved integrations.
+- No Firebase, paid APIs, payment gateway or billing-required services are included.
 
 ## Build
-GitHub Actions builds the Customer APK and the separate Admin APK in parallel as two independent jobs. Customer app uses capacitor.config.json; Admin app uses capacitor.admin.config.json and its own app ID. Share APKs only after the matching artifact is produced and verified.
-
-## Free-service constraint
-No Firebase, paid telephony, payment gateway or billing-required service is included. Cloudflare D1/Workers may be used within free-plan limits; any limit or billing requirement must be disclosed before enabling it.
+GitHub Actions builds Customer and Admin debug APKs in parallel. Customer uses capacitor.config.json. Admin copies capacitor.admin.config.json over the standard config inside its isolated job before building.
