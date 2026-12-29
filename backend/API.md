@@ -11,6 +11,7 @@ Base URL: `https://easy-note-api.choudharylumba51.workers.dev`
 - `POST /auth/login` — JSON: `{mobile,password}`; returns an opaque bearer token (30-day session).
 - `POST /auth/logout` — bearer token; revokes the current session.
 - `GET /me` — bearer token; returns the authenticated customer profile.
+- `PUT /me` — bearer token; updates the authenticated customer's display name.
 - `GET /records` — bearer token; lists only the authenticated user's records.
 - `POST /records` — bearer token; creates a record with amount and paid amount in paise.
 - `PUT /records/:uuid` — bearer token; updates only a record owned by that user.
