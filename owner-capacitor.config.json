@@ -1,8 +1,0 @@
-{
-  "appId": "in.shopease.owner",
-  "appName": "DKS OW",
-  "webDir": "owner",
-  "server": {
-    "androidScheme": "https"
-  }
-}
