@@ -49,10 +49,10 @@ jobs:
       - name: Build admin web app
         run: node scripts/build-admin.mjs
       - name: Create Android project
-        run: npx cap add android --config capacitor.admin.config.json
+        run: npx cap --config capacitor.admin.config.json add android
       - name: Sync Android project
-        run: npx cap sync android --config capacitor.admin.config.json
-      - name: Build admin APK
+        run: npx cap --config capacitor.admin.config.json sync android
+      - name: Build Admin APK
         working-directory: android
         run: chmod +x gradlew && ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
