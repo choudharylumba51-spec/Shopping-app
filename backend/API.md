@@ -7,6 +7,10 @@ Base URL: `https://easy-note-api.choudharylumba51.workers.dev`
 ## Routes
 
 - `GET /health` — service and database binding health.
+- `POST /admin/register` — one-time Owner account creation; accepts only `choudharylumba51@gmail.com`, name, 10-digit mobile and password (8–128 chars). Registration never auto-logs in.
+- `POST /admin/login` — Owner Gmail + password; creates a 30-day admin session.
+- `POST /admin/logout` — revokes the current admin session.
+- `GET /admin/overview` — admin-session protected customer, verified-plan, pending-payment, payout and referral counts. Only the allowlisted Owner can call it.
 - `POST /auth/register` — JSON: `{name,mobile,password,referralCode?}`; password 8–128 chars, mobile 10 digits.
 - `POST /auth/login` — JSON: `{mobile,password}`; returns an opaque bearer token (30-day session).
 - `POST /auth/logout` — bearer token; revokes the current session.
