@@ -1,6 +1,6 @@
 PRAGMA foreign_keys = ON;
 CREATE TABLE IF NOT EXISTS users (id TEXT PRIMARY KEY, mobile TEXT NOT NULL UNIQUE, email TEXT, name TEXT NOT NULL, password_hash TEXT NOT NULL, role TEXT NOT NULL DEFAULT 'shopkeeper' CHECK(role IN ('shopkeeper','admin','referrer')), referral_code TEXT UNIQUE, referred_by TEXT REFERENCES users(id), created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
-CREATE TABLE IF NOT EXISTS subscriptions (id TEXT PRIMARY KEY, user_id TEXT NOT NULL REFERENCES users(id), plan_code TEXT NOT NULL CHECK(plan_code IN ('monthly','yearly')), amount_paise INTEGER NOT NULL CHECK(amount_paise > 0), payment_reference TEXT, status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','verified','rejected','expired')), verified_by TEXT REFERENCES users(id), verified_at TEXT, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS subscriptions (id TEXT PRIMARY KEY, user_id TEXT NOT NULL REFERENCES users(id), plan_code TEXT NOT NULL CHECK(plan_code IN ('monthly','yearly')), amount_paise INTEGER NOT NULL CHECK(amount_paise > 0), payment_reference TEXT, status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','verified','rejected','expired')), verified_by TEXT REFERENCES users(id), verified_at TEXT, starts_at TEXT, ends_at TEXT, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
 CREATE TABLE IF NOT EXISTS referral_commissions (id TEXT PRIMARY KEY, referrer_id TEXT NOT NULL REFERENCES users(id), referred_user_id TEXT NOT NULL UNIQUE REFERENCES users(id), subscription_id TEXT NOT NULL UNIQUE REFERENCES subscriptions(id), commission_paise INTEGER NOT NULL CHECK(commission_paise >= 0), status TEXT NOT NULL DEFAULT 'eligible' CHECK(status IN ('eligible','requested','paid','reversed')), created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
 CREATE TABLE IF NOT EXISTS payout_requests (id TEXT PRIMARY KEY, referrer_id TEXT NOT NULL REFERENCES users(id), amount_paise INTEGER NOT NULL CHECK(amount_paise > 0), upi_qr_object_key TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','approved','paid','rejected')), admin_note TEXT, paid_reference TEXT, reviewed_by TEXT REFERENCES users(id), reviewed_at TEXT, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
 CREATE INDEX IF NOT EXISTS idx_commission_referrer_status ON referral_commissions(referrer_id,status);
@@ -44,6 +44,10 @@ CREATE TABLE IF NOT EXISTS customer_settings (
   display_name TEXT NOT NULL,
   locale TEXT NOT NULL DEFAULT 'hi-IN',
   timezone TEXT NOT NULL DEFAULT 'Asia/Kolkata',
+  upi_id TEXT,
+  qr_image_data TEXT,
+  trial_started_at TEXT,
+  trial_ends_at TEXT,
   updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
