@@ -29,4 +29,4 @@ Base URL: `https://easy-note-api.choudharylumba51.workers.dev`
 
 ## Important current boundary
 
-The Worker is deployed and bound to D1, but the Customer and Admin UI have not yet been integrated with these endpoints. Existing app records remain local until explicit sync/migration is implemented. Admin endpoints, owner bootstrap, payment verification, subscription enforcement and referral commission workflows are not implemented. Do not use this API as an admin or payment approval system.
+The Worker is deployed and bound to D1. Customer registration/login/logout is connected from the Customer UI source. Existing local-only profiles are not automatically migrated, and customer records/reminders remain local until their sync endpoints are connected to the UI. Admin endpoints, owner bootstrap, payment verification, subscription enforcement and referral commission workflows are not implemented. Do not use this API as an admin or payment approval system.
