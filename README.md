@@ -15,7 +15,7 @@ A fresh EASY SHOP project. The previous Shopping-app contents were cleared; the 
 - Referrers cannot see other referrers' accounts. Admin-only data requires server-side role checks.
 
 ## Build
-GitHub Actions builds Android APKs using Capacitor. The first build is a scaffold and must pass before an APK is shared.
+GitHub Actions builds the Customer APK and the separate Admin APK in parallel as two independent jobs. Customer app uses capacitor.config.json; Admin app uses capacitor.admin.config.json and its own app ID. Share APKs only after the matching artifact is produced and verified.
 
 ## Free-service constraint
 No Firebase, paid telephony, payment gateway or billing-required service is included. Cloudflare D1/Workers may be used within free-plan limits; any limit or billing requirement must be disclosed before enabling it.
