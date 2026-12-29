@@ -1,8 +1,0 @@
-{
-  "appId": "in.shopease.customer",
-  "appName": "DKS Handloom",
-  "webDir": "app",
-  "server": {
-    "androidScheme": "https"
-  }
-}
