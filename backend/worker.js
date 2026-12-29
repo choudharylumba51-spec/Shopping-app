@@ -25,4 +25,4 @@ if(rec&&req.method==="DELETE"){const r=await env.DB.prepare("DELETE FROM records
 if(path==="/reminders"&&req.method==="GET"){const rows=await env.DB.prepare("SELECT id,record_id,title,remind_at,repeat_mode,status,created_at FROM reminders WHERE owner_id=? ORDER BY remind_at LIMIT 500").bind(a.id).all();return json({ok:true,reminders:rows.results||[]})}
 if(path==="/reminders"&&req.method==="POST"){const b=await body(req);if(!b||!validTitle(b.title)||typeof b.remindAt!=="string"||!Number.isFinite(Date.parse(b.remindAt))||!["none","daily","weekly","monthly"].includes(b.repeatMode||"none"))return fail("Reminder details सही डालें");const id=uid();await env.DB.prepare("INSERT INTO reminders(id,owner_id,record_id,title,remind_at,repeat_mode) VALUES(?,?,?,?,?,?)").bind(id,a.id,typeof b.recordId==="string"?b.recordId:null,b.title.trim(),new Date(b.remindAt).toISOString(),b.repeatMode||"none").run();return json({ok:true,id},201)}
 return fail("Endpoint not found",404)
-}}};
+}};
