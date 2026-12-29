@@ -1,8 +1,8 @@
 {
-  "name": "easy-shop",
+  "name": "easy-note",
   "version": "1.0.0",
   "private": true,
   "scripts": {"build": "node scripts/build.mjs", "android:init": "npx cap add android", "android:sync": "npx cap sync android"},
-  "dependencies": {"@capacitor/android": "^7.4.3", "@capacitor/core": "^7.4.3"},
+  "dependencies": {"@capacitor/android": "^7.4.3", "@capacitor/core": "^7.4.3", "@capacitor/local-notifications": "^7.0.0"},
   "devDependencies": {"@capacitor/cli": "^7.4.3"}
 }
