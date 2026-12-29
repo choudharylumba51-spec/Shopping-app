@@ -1,1 +1,8 @@
-{"name":"EASY SHOP","short_name":"EASY SHOP","start_url":"/","display":"standalone","background_color":"#0b1020","theme_color":"#0b1020"}
+{
+  "name": "EASY NOTE",
+  "short_name": "EASY NOTE",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b1020",
+  "theme_color": "#0b1020"
+}
