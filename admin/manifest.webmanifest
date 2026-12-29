@@ -1,1 +1,8 @@
-{"name":"EASY SHOP Admin & Referral","short_name":"ES Admin","start_url":"./","display":"standalone","background_color":"#f2f6f3","theme_color":"#10251d"}
+{
+  "name": "EASY NOTE Admin",
+  "short_name": "EASY NOTE",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f2f6f3",
+  "theme_color": "#10251d"
+}
