@@ -16,3 +16,10 @@ A universal notes, ledger and reminder app for farmers, tractor owners, shopkeep
 
 ## Build
 GitHub Actions builds Customer and Admin debug APKs in parallel. Customer uses capacitor.config.json. Admin copies capacitor.admin.config.json over the standard config inside its isolated job before building.
+
+
+## Subscription QR
+The subscription payment QR is intentionally not embedded yet. Add the owner's QR image after it is supplied. Payment report sharing uses a payment mobile number and/or UPI ID; ordinary information reports do not include payment details.
+
+## Current prototype limits
+The customer app stores records locally on the device. The admin APK is a UI prototype and does not yet authenticate an owner or receive live customer/subscription/referral data. Debug APKs are for testing, not production distribution.
