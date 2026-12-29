@@ -11,7 +11,8 @@ Base URL: `https://easy-note-api.choudharylumba51.workers.dev`
 - `POST /auth/login` — JSON: `{mobile,password}`; returns an opaque bearer token (30-day session).
 - `POST /auth/logout` — bearer token; revokes the current session.
 - `GET /me` — bearer token; returns the authenticated customer profile.
-- `GET /referrals` — bearer token; returns only the authenticated customer's referral code, referral count and registered referrals.
+- `GET /referrals` — bearer token; returns only the authenticated customer's referral code, total referrals, and each referred account's display name, registration date, and subscription state (`pending` or `successful`). It does not expose referred users' mobile numbers.
+- Unexpected database/API failures are returned as a generic JSON 500 response; client network failures show a clear offline/retry message.
 - `PUT /me` — bearer token; updates the authenticated customer's display name.
 - `GET /records` — bearer token; lists only the authenticated user's records.
 - `POST /records` — bearer token; creates a record with amount and paid amount in paise.
