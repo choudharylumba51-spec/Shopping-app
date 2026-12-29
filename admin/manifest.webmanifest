@@ -1,1 +1,16 @@
-{\n  "name": "EASY NOTE Admin",\n  "short_name": "EASY NOTE Admin",\n  "start_url": "/",\n  "display": "standalone",\n  "background_color": "#f2f6fb",\n  "theme_color": "#123b70",\n  "icons": [{"src":"assets/easy-note-logo.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]\n}
+{
+  "name": "EASY NOTE Admin",
+  "short_name": "EASY NOTE Admin",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f2f6fb",
+  "theme_color": "#123b70",
+  "icons": [
+    {
+      "src": "assets/easy-note-logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
