@@ -1,1 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="28" fill="#fff"/><path d="M31 18h54a8 8 0 0 1 8 8v76a8 8 0 0 1-8 8H31a8 8 0 0 1-8-8V26a8 8 0 0 1 8-8Z" fill="#eaf4ff" stroke="#1769a6" stroke-width="6"/><path d="M40 43h37M40 59h37M40 75h27" stroke="#1769a6" stroke-width="6" stroke-linecap="round"/><path d="m82 88 22-22 9 9-22 22-13 4Z" fill="#1769a6"/><path d="m104 66 5-5a6 6 0 0 1 9 9l-5 5Z" fill="#78b7eb"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0755f5"/><stop offset="1" stop-color="#123acb"/></linearGradient></defs>
+<rect width="512" height="512" rx="92" fill="url(#b)"/>
+<g fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">
+<path d="M150 88h212a18 18 0 0 1 18 18v176a18 18 0 0 1-18 18H150a18 18 0 0 1-18-18V106a18 18 0 0 1 18-18Z" fill="#fff" stroke="none"/>
+<path d="M170 142v-34M210 142v-34M250 142v-34M290 142v-34M330 142v-34" stroke="#1450dc"/>
+<path d="M170 174h172M170 218h150M170 262h115" stroke="#1450dc"/>
+<path d="m310 294 104-104 37 37-104 104-53 16Z" fill="#fff" stroke="#fff"/>
+<path d="m414 190 16-16a26 26 0 0 1 37 37l-16 16" fill="#fff" stroke="#fff"/>
+</g>
+<text x="256" y="385" text-anchor="middle" font-family="Arial,sans-serif" font-size="62" font-weight="800" fill="#fff">Easy</text>
+<text x="256" y="451" text-anchor="middle" font-family="Arial,sans-serif" font-size="62" font-weight="800" font-style="italic" fill="#ffdf00">Note</text>
+</svg>
