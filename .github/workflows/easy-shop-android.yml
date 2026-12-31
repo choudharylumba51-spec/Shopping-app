@@ -1,8 +1,6 @@
 name: EASY NOTE Android APKs
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
 jobs:
   customer-app:
     name: Build Customer App
@@ -21,7 +19,7 @@ jobs:
       - name: Build customer web app
         run: npm run build
       - name: Create Android project
-        run: npx cap add android
+        run: npx cap add android && node scripts/set-android-version.mjs android/app/build.gradle
       - name: Generate Android app icon and splash assets
         run: node scripts/generate-assets.mjs && npx capacitor-assets generate --android
       - name: Sync Android project
@@ -51,7 +49,7 @@ jobs:
       - name: Build admin web app
         run: node scripts/build-admin.mjs
       - name: Create Android project
-        run: cp capacitor.admin.config.json capacitor.config.json && npx cap add android
+        run: cp capacitor.admin.config.json capacitor.config.json && npx cap add android && node scripts/set-android-version.mjs android/app/build.gradle
       - name: Generate Android app icon and splash assets
         run: node scripts/generate-assets.mjs && npx capacitor-assets generate --android
       - name: Sync Android project
