@@ -1,11 +1,6 @@
 name: EASY SHOP Admin Android APK
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - 'admin/**'
-      - 'scripts/build-admin.mjs'
-      - '.github/workflows/easy-shop-admin-android.yml'
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -25,7 +20,7 @@ jobs:
         run: node scripts/build-admin.mjs
       - name: Add Android platform
         working-directory: admin
-        run: npx cap add android
+        run: npx cap add android && node ../scripts/set-android-version.mjs android/app/build.gradle
       - name: Sync Android
         working-directory: admin
         run: npx cap sync android
