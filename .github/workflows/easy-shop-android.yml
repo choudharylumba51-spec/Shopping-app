@@ -1,6 +1,8 @@
 name: EASY NOTE Android APKs
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
 jobs:
   customer-app:
     name: Build Customer App
