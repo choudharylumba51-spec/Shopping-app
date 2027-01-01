@@ -23,7 +23,7 @@ jobs:
       - name: Create Android project
         run: npx cap add android && node scripts/set-android-version.mjs android/app/build.gradle
       - name: Generate Android app icon and splash assets
-        run: node scripts/generate-assets.mjs && npx capacitor-assets generate --android
+        run: node scripts/generate-assets.mjs && npx capacitor-assets generate --android && node scripts/apply-android-icons.mjs
       - name: Sync Android project
         run: npx cap sync android
       - name: Build customer APK
@@ -53,7 +53,7 @@ jobs:
       - name: Create Android project
         run: cp capacitor.admin.config.json capacitor.config.json && npx cap add android && node scripts/set-android-version.mjs android/app/build.gradle
       - name: Generate Android app icon and splash assets
-        run: node scripts/generate-assets.mjs && npx capacitor-assets generate --android
+        run: node scripts/generate-assets.mjs && npx capacitor-assets generate --android && node scripts/apply-android-icons.mjs
       - name: Sync Android project
         run: npx cap sync android
       - name: Build Admin APK
